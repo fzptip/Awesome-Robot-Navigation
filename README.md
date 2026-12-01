@@ -1,5 +1,43 @@
 # Awesome Robot Navigation [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
+<p align="center">
+  <a href="https://fzptip.github.io/Awesome-Robot-Navigation/">
+    <img src="assets/readme-cover.png" alt="Awesome Robot Navigation Interactive Paper Map" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <b>Interactive Paper Explorer:</b> <a href="https://fzptip.github.io/Awesome-Robot-Navigation/">https://fzptip.github.io/Awesome-Robot-Navigation/</a>
+</p>
+
+This repository is curated and maintained by the **Embodied Intelligent Equipment and Technology Team, Huazhong University of Science and Technology (华中科技大学具身智能装备与技术团队)**.
+
+## Our Team's Research in Robot Navigation
+
+Selected works from our team on visual/LiDAR/inertial odometry, SLAM, long-term visual localization, and bio-inspired underwater ego-motion estimation:
+
+- [FluidTac: A Vision-Based Arrayed Artificial Lateral Line Sensor for Underwater Ego-Motion Estimation](https://doi.org/10.1109/lra.2026.3732929), Fei et al., RA-L 2026.
+
+- [NSFlow: End-to-End Differentiable Neuro-Symbolic Optical Flow for Visual Odometry](https://arxiv.org/abs/2609.06074), Lin et al., arXiv 2026.
+
+- [Frequency-Aware Inertial Odometry via Function Space Decomposition](https://doi.org/10.1109/iros61738.2026.11777586), Jiao et al., IROS 2026.
+
+- [Bio-Inspired Divergent Stereo SLAM With Enhanced Rotational Robustness](https://doi.org/10.1109/tcsvt.2026.3690993), Jiang et al., TCSVT 2026.
+
+- [Implicit Point-to-Voxel LiDAR-IMU SLAM](https://doi.org/10.1109/tase.2026.3683446), Dong et al., TASE 2026.
+
+- [Vibration-Aware LiDAR-Inertial Odometry Based on Point-Wise Post-Undistortion Uncertainty](https://doi.org/10.1109/lra.2025.3588393), Dong et al., RA-L 2025.
+
+- [Why Not Replace? Sustaining Long-Term Visual Localization via Handcrafted-Learned Feature Collaboration on CPU](https://arxiv.org/abs/2505.18652), Lin et al., arXiv 2025.
+
+- [Learned Good Features to Track](https://doi.org/10.1109/tcsvt.2024.3416291), Lin et al., TCSVT 2024.
+
+- [Breaking of Brightness Consistency in Optical Flow With a Lightweight CNN Network](https://doi.org/10.1109/lra.2024.3414250), Lin et al., RA-L 2024.
+
+- [Camera Attributes Control for Visual Odometry With Motion Blur Awareness](https://doi.org/10.1109/tmech.2023.3234316), Han et al., T-MECH 2023.
+
+---
+
 **Table of Contents**
 
 - [1. Overview and Surveys](#section-1)
