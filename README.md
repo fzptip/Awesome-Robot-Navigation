@@ -10,11 +10,11 @@
   <b>Interactive Paper Explorer:</b> <a href="https://fzptip.github.io/Awesome-Robot-Navigation/">https://fzptip.github.io/Awesome-Robot-Navigation/</a>
 </p>
 
-This repository is curated and maintained by the **Embodied Intelligent Equipment and Technology Team, Huazhong University of Science and Technology (华中科技大学具身智能装备与技术团队)**.
+This repository is curated and maintained by the **Embodied Intelligent Equipment and Technology Team, Huazhong University of Science and Technology**.
 
 Robot navigation is undergoing a paradigm shift from modular geometric pipelines—spanning odometry, SLAM, and classical motion planning—toward generalizable embodied intelligence. Driven by vision-language-action (VLA) foundation models, world models, and end-to-end policy learning, modern robots are rapidly evolving beyond point-to-point locomotion toward semantic reasoning, open-world exploration, and long-horizon mobile manipulation across aerial, wheeled, legged, humanoid, and underwater platforms. Meanwhile, accurate and resilient state estimation remains the indispensable physical backbone for real-world deployment. **Awesome Robot Navigation** systematically organizes representative works across navigation tasks, core methods, robot platforms, and datasets and benchmarks, helping researchers track frontier trends and retrieve literature across subfields. Welcome to follow our team's research!
 
-## Our Team's Research in Robot Navigation
+## Our Team's Research
 
 Selected works from our team on visual/LiDAR/inertial odometry, SLAM, long-term visual localization, and bio-inspired underwater ego-motion estimation:
 
