@@ -509,7 +509,7 @@ function renderHead() {
   const conn = connections(s.id, 4);
   const readme = D.repo && s.anchor ? `<a href="${esc(D.repo)}#${esc(s.anchor)}" rel="noopener">Open this section in the README</a>` : "";
   box.innerHTML = `<h1 tabindex="-1">${esc(cap(s.title))}</h1><p class="lede">${esc(s.description)}</p>`
-    + `<nav class="strip" aria-label="${esc(short(g.id)[1])} line" style="--c:${color(g.id)}"><ol style="--k:${g.sections.length}">${g.sections.map(id => `<li class="${id === s.id ? "here" : ""}"><a href="#${esc(D.sec[id].slug)}"${id === s.id ? ' aria-current="page"' : ""}>${esc(cap(D.sec[id].title))}</a></li>`).join("")}</ol></nav>`
+    + (g.sections.length > 1 ? `<nav class="strip" aria-label="${esc(short(g.id)[1])} line" style="--c:${color(g.id)}"><ol style="--k:${g.sections.length}">${g.sections.map(id => `<li class="${id === s.id ? "here" : ""}"><a href="#${esc(D.sec[id].slug)}"${id === s.id ? ' aria-current="page"' : ""}>${esc(cap(D.sec[id].title))}</a></li>`).join("")}</ol></nav>` : "")
     + (conn.length ? `<div class="conn"><span class="dim">Shares papers with</span>${conn.map(([b, k]) => `<a class="chip" href="#${esc(D.sec[b].slug)}" style="--c:${color(D.sec[b].group)}">${bul(D.sec[b].group)}${esc(cap(D.sec[b].title))} (${k})</a>`).join("")}</div>` : "")
     + (readme ? `<div class="crumbs">${readme}</div>` : "");
   const here = $(".strip li.here", box), strip = $(".strip", box);
@@ -735,6 +735,8 @@ async function boot() {
   }
   const c = D.meta.commit ? D.meta.commit.slice(0, 7) : "";
   $("#built").innerHTML = `Built from README.md${c ? ` at commit ${D.repo ? `<a href="${esc(D.repo)}/commit/${esc(D.meta.commit)}">${esc(c)}</a>` : esc(c)}` : ""}${D.meta.updated ? `, last changed ${esc(day(D.meta.updated))}` : ""}.`;
+  const learnNav = $('a[data-v="learn"]')?.parentElement;
+  if (learnNav && !D.resources.length) learnNav.hidden = true;
   renderMap();
   buildFilters();
   renderLearn();

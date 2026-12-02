@@ -190,6 +190,10 @@ def parse_readme(text: str, report: Report) -> dict:
             section, pending_anchor = None, None
             continue
 
+        if line.startswith("## "):
+            group = section = pending_anchor = None
+            continue
+
         m = RE_H3.match(line)
         if m:
             title = m["title"]
@@ -217,7 +221,24 @@ def parse_readme(text: str, report: Report) -> dict:
             continue
 
         if section is None:
-            continue
+            if group is not None and not group["sections"] and line.strip():
+                kind = "resources" if any(
+                    re.search(p, group["title"], re.I) for p in RESOURCE_SECTION_PATTERNS
+                ) else "papers"
+                section = {
+                    "id": group["id"],
+                    "title": group["title"],
+                    "slug": group["slug"],
+                    "group": group["id"],
+                    "anchor": group["anchor"],
+                    "description": "",
+                    "kind": kind,
+                    "line": group["line"],
+                }
+                sections.append(section)
+                group["sections"].append(section["id"])
+            else:
+                continue
 
         if line.startswith("- ["):
             m = RE_ITEM.match(line)
@@ -289,7 +310,10 @@ def lint(parsed: dict, report: Report) -> None:
 
     # Numbering gaps (e.g. 1.3 with no 1.1)
     for g in groups:
-        nums = [int(sid.split(".")[1]) for sid in g["sections"]]
+        sub_ids = [sid for sid in g["sections"] if "." in sid]
+        if not sub_ids:
+            continue
+        nums = [int(sid.split(".")[1]) for sid in sub_ids]
         expected = list(range(1, len(nums) + 1))
         if nums != expected:
             report.warn(g["line"], f'section {g["id"]} numbers its subsections '

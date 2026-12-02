@@ -12,6 +12,8 @@
 
 This repository is curated and maintained by the **Embodied Intelligent Equipment and Technology Team, Huazhong University of Science and Technology (华中科技大学具身智能装备与技术团队)**.
 
+Robot navigation is undergoing a paradigm shift from modular geometric pipelines—spanning odometry, SLAM, and classical motion planning—toward generalizable embodied intelligence. Driven by vision-language-action (VLA) foundation models, world models, and end-to-end policy learning, modern robots are rapidly evolving beyond point-to-point locomotion toward semantic reasoning, open-world exploration, and long-horizon mobile manipulation across aerial, wheeled, legged, humanoid, and underwater platforms. Meanwhile, accurate and resilient state estimation remains the indispensable physical backbone for real-world deployment. **Awesome Robot Navigation** systematically organizes representative works across navigation tasks, core methods, robot platforms, and datasets and benchmarks, helping researchers track frontier trends and retrieve literature across subfields. Welcome to follow our team's research!
+
 ## Our Team's Research in Robot Navigation
 
 Selected works from our team on visual/LiDAR/inertial odometry, SLAM, long-term visual localization, and bio-inspired underwater ego-motion estimation:
@@ -40,17 +42,14 @@ Selected works from our team on visual/LiDAR/inertial odometry, SLAM, long-term 
 
 **Table of Contents**
 
-- [1. Overview and Surveys](#section-1)
-  - [1.3 Surveys and Reviews](#section-1-3)
-  - [1.4 Tutorials and Learning Resources](#section-1-4)
+- [1. Surveys and Reviews](#section-1)
 - [2. Navigation Tasks](#section-2)
   - [2.1 Geometric Goal Navigation](#section-2-1)
   - [2.2 Visual Goal Navigation](#section-2-2)
   - [2.3 Semantic Goal Navigation](#section-2-3)
   - [2.4 Language-Guided Navigation](#section-2-4)
   - [2.5 Autonomous Exploration](#section-2-5)
-  - [2.6 Coverage and Inspection](#section-2-6)
-  - [2.7 Moving Target Following](#section-2-7)
+  - [2.6 Interactive Navigation and Mobile Manipulation](#section-2-6)
 - [3. Navigation Methods and Core Capabilities](#section-3)
   - [3.1 Foundation Model-Based Navigation](#section-3-1)
   - [3.2 World Model-Based Navigation](#section-3-2)
@@ -67,37 +66,31 @@ Selected works from our team on visual/LiDAR/inertial odometry, SLAM, long-term 
   - [4.5 Underwater Robots](#section-4-5)
   - [4.6 Other and Hybrid Platforms](#section-4-6)
 - [5. Datasets and Evaluation Benchmarks](#section-5)
-  - [5.1 Odometry, Localization, and Mapping Datasets](#section-5-1)
-  - [5.2 Navigation Task Datasets and Benchmarks](#section-5-2)
-  - [5.3 Real-Robot and Cross-Platform Data](#section-5-3)
-  - [5.4 Evaluation Metrics and Experimental Protocols](#section-5-4)
-  - [5.5 Competitions and Leaderboards](#section-5-5)
+  - [5.1 Odometry and SLAM Datasets](#section-5-1)
+  - [5.2 Embodied Navigation Datasets and Simulators](#section-5-2)
+  - [5.3 Evaluation Benchmarks and Metrics](#section-5-3)
 
 <a id="section-1"></a>
 
-## 1. Overview and Surveys
+## 1. Surveys and Reviews
 
-<a id="section-1-3"></a>
-
-### 1.3 Surveys and Reviews
-
-Surveys of robot navigation tasks and methods, covering embodied and language-guided navigation, foundation models, world models, exploration, SLAM, perception, planning, and social navigation.
-
-- [World model for robot learning: A comprehensive survey](https://doi.org/10.1177/02783649261488980), Hou et al., IJRR 2026.
+Surveys of robot navigation tasks and methods, covering embodied and language-guided navigation, foundation models, world models, exploration, mobile manipulation, SLAM, perception, planning, and social navigation.
 
 - [Robot Navigation via Foundation Language Models: A Review](https://doi.org/10.1145/3802539), Pan et al., ACM Computing Surveys 2026.
 
-- [Multi-Robot System for Cooperative Exploration in Unknown Environments: A Survey](https://arxiv.org/abs/2503.07278), Wang et al., arXiv 2025.
+- [World model for robot learning: A comprehensive survey](https://doi.org/10.1177/02783649261488980), Hou et al., IJRR 2026.
 
 - [A Survey of Object Goal Navigation](https://doi.org/10.1109/tase.2024.3378010), Sun et al., TASE 2025.
 
-- [Vision-and-Language Navigation Today and Tomorrow: A Survey in the Era of Foundation Models](https://arxiv.org/abs/2407.07035), Zhang et al., TMLR 2024.
-
-- [Embodied navigation with multi-modal information: A survey from tasks to methodology](https://doi.org/10.1016/j.inffus.2024.102532), Wu et al., Information Fusion 2024.
+- [Multi-Robot System for Cooperative Exploration in Unknown Environments: A Survey](https://arxiv.org/abs/2503.07278), Wang et al., arXiv 2025.
 
 - [A Comprehensive Review of Mobile Robot Navigation Using Deep Reinforcement Learning Algorithms in Crowded Environments](https://doi.org/10.1007/s10846-024-02198-w), Le et al., Journal of Intelligent & Robotic Systems 2024.
 
 - [Bridging Requirements, Planning, and Evaluation: A Review of Social Robot Navigation](https://doi.org/10.3390/s24092794), Karwowski et al., Sensors 2024.
+
+- [Embodied navigation with multi-modal information: A survey from tasks to methodology](https://doi.org/10.1016/j.inffus.2024.102532), Wu et al., Information Fusion 2024.
+
+- [Vision-and-Language Navigation Today and Tomorrow: A Survey in the Era of Foundation Models](https://arxiv.org/abs/2407.07035), Zhang et al., TMLR 2024.
 
 - [A Survey on Active Simultaneous Localization and Mapping: State of the Art and New Frontiers](https://doi.org/10.1109/tro.2023.3248510), Placed et al., TRO 2023.
 
@@ -112,42 +105,6 @@ Surveys of robot navigation tasks and methods, covering embodied and language-gu
 - [Sampling-Based Robot Motion Planning: A Review](https://doi.org/10.1109/access.2014.2302442), Elbanhawi et al., IEEE Access 2014.
 
 - [A survey on coverage path planning for robotics](https://doi.org/10.1016/j.robot.2013.09.004), Galceran et al., Robotics and Autonomous Systems 2013.
-
-<a id="section-1-4"></a>
-
-### 1.4 Tutorials and Learning Resources
-
-Textbooks, tutorial monographs, university courses, and official documentation for mobile robotics, state estimation, planning, reinforcement learning, simulation, and robot deployment.
-
-- [State Estimation for Robotics](https://www.cambridge.org/core/books/state-estimation-for-robotics/00E53274A2F1E6CC1A55CA5C3D1C9718), Barfoot, Cambridge University Press, 2nd ed. 2024.
-
-- [Reinforcement Learning: An Introduction](https://mitpress.mit.edu/9780262039246/reinforcement-learning/), Sutton and Barto, MIT Press, 2nd ed. 2018.
-
-- [Factor Graphs for Robot Perception](https://doi.org/10.1561/2300000043), Dellaert et al., Foundations and Trends in Robotics 2017.
-
-- [Modern Robotics: Mechanics, Planning, and Control](https://modernrobotics.northwestern.edu/), Lynch and Park, Cambridge University Press 2017.
-
-- [Introduction to Autonomous Mobile Robots](https://mitpress.mit.edu/9780262015356/introduction-to-autonomous-mobile-robots/), Siegwart et al., MIT Press, 2nd ed. 2011.
-
-- [Planning Algorithms](https://lavalle.pl/planning/), LaValle, Cambridge University Press 2006.
-
-- [Probabilistic Robotics](https://mitpress.mit.edu/9780262303804/probabilistic-robotics/), Thrun et al., MIT Press 2005.
-
-- [Autonomous Mobile Robots](https://asl.ethz.ch/education/lectures/autonomous_mobile_robots.html), ETH Zurich Autonomous Systems Lab. Official course materials.
-
-- [Underactuated Robotics](https://underactuated.mit.edu/), Tedrake, MIT. Official online textbook and course notes.
-
-- [Deep Reinforcement Learning (CS185/285)](https://rail.eecs.berkeley.edu/deeprlcourse/), UC Berkeley. Official course materials.
-
-- [Habitat Lab Documentation](https://aihabitat.org/docs/habitat-lab/), Habitat Team. Official documentation and tutorials.
-
-- [ROS 2 Tutorials](https://docs.ros.org/en/rolling/Tutorials.html), ROS 2 Project. Official tutorials.
-
-- [Nav2 Documentation](https://docs.nav2.org/), Nav2 Team. Official documentation and tutorials.
-
-- [Getting Started with Gazebo](https://gazebosim.org/docs/latest/getstarted/), Gazebo Project. Official documentation and tutorials.
-
-- [PX4 Autopilot User Guide](https://docs.px4.io/main/en/), PX4 Project. Official documentation and tutorials.
 
 <a id="section-2"></a>
 
@@ -533,99 +490,79 @@ Actions selected to acquire information, discover unknown areas, or build maps, 
 
 <a id="section-2-6"></a>
 
-### 2.6 Coverage and Inspection
+### 2.6 Interactive Navigation and Mobile Manipulation
 
-Motion planning for area coverage, surface observation, and inspection, including ground coverage, agricultural operations, aerial inspection, and structural inspection.
+Coordinated navigation and physical interaction in cluttered and open-world environments, covering open-vocabulary and VLA mobile manipulation, reachability-aware base placement, whole-body loco-manipulation, and interactive navigation among movable obstacles.
 
-- [A novel coverage path planning method based on shrink-wrapping technique for autonomous inspection of complex structures using unmanned aerial vehicle](https://doi.org/10.1016/j.rcim.2025.103149), Kaleci et al., Robotics and Computer-Integrated Manufacturing 2026.
+- [Affordance RAG: Hierarchical Multimodal Retrieval With Affordance-Aware Embodied Memory for Mobile Manipulation](https://doi.org/10.1109/lra.2026.3653281), Korekata et al., RA-L 2026.
 
-- [Multi-Agent Reinforcement Learning for Zero-Shot Coverage Path Planning with Dynamic UAV Networks](https://doi.org/10.1016/j.robot.2025.105163), Carvalho et al., Robotics and Autonomous Systems 2026.
+- [DemoHLM: From One Demonstration to Generalizable Humanoid Loco-Manipulation](https://doi.org/10.1109/lra.2026.3666395), Fu et al., RA-L 2026.
 
-- [Priority-Aware Multi-Robot Coverage Path Planning](https://doi.org/10.1109/lra.2026.3653321), Lee et al., RA-L 2026.
+- [EMMA: Scaling Mobile Manipulation via Egocentric Human Data](https://doi.org/10.1109/lra.2026.3653320), Zhu et al., RA-L 2026.
 
-- [TRACE: Coverage Path Planning for Unknown Environments Using Hierarchical Coverage Tree](https://arxiv.org/abs/2609.21777), Shen et al., arXiv 2026.
+- [HMC: Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation](https://doi.org/10.1109/icra57385.2026.11697254), Wei et al., ICRA 2026.
 
-- [Complete‐coverage path planning for surface inspection of cable‐stayed bridge tower based on building information models and climbing robots](https://doi.org/10.1111/mice.13469), Xia et al., Computer-Aided Civil and Infrastructure Engineering 2025.
+- [HoMeR: Learning In-the-Wild Mobile Manipulation via Hybrid Imitation and Whole-Body Control](https://doi.org/10.1109/icra57385.2026.11696261), Sundaresan et al., ICRA 2026.
 
-- [Deep Reinforcement Learning for Zero-Shot Coverage Path Planning With Mobile Robots](https://doi.org/10.1109/jas.2024.125064), Carvalho et al., IEEE/CAA Journal of Automatica Sinica 2025.
+- [HoMMI: Learning Whole-Body Mobile Manipulation from Human Demonstrations](https://doi.org/10.15607/rss.2026.xxii.205), Xu et al., RSS 2026.
 
-- [Online Concurrent Multi-Robot Coverage Path Planning](https://doi.org/10.1109/iros60139.2025.11247261), Mitra et al., IROS 2025.
+- [Scalable Trajectory Generation for Whole-Body Mobile Manipulation](https://openaccess.thecvf.com/content/CVPR2026/html/Niu_Scalable_Trajectory_Generation_for_Whole-Body_Mobile_Manipulation_CVPR_2026_paper.html), Niu et al., CVPR 2026.
 
-- [Sim-to-Real Transfer of Deep Reinforcement Learning Agents for Online Coverage Path Planning](https://doi.org/10.1109/access.2025.3581035), Jonnarth et al., IEEE Access 2025.
+- [Unlocking In-the-Wild Loco-Manipulation with Robot-Free Egocentric Demonstration](https://doi.org/10.15607/rss.2026.xxii.204), Shi et al., RSS 2026.
 
-- [Fields2Cover: An Open-Source Coverage Path Planning Library for Unmanned Agricultural Vehicles](https://doi.org/10.1109/lra.2023.3248439), Mier et al., RA-L 2023.
+- [BUMBLE: Unifying Reasoning and Acting with Vision-Language Models for Building-wide Mobile Manipulation](https://doi.org/10.1109/icra55743.2025.11128444), Shah et al., ICRA 2025.
 
-- [Scalable Coverage Path Planning of Multi-Robot Teams for Monitoring Non-Convex Areas](https://arxiv.org/abs/2103.14709), Collins et al., ICRA 2021.
+- [Closed-Loop Open-Vocabulary Mobile Manipulation with GPT-4V](https://doi.org/10.1109/icra55743.2025.11127975), Zhi et al., ICRA 2025.
 
-- [Multi-UAV Coverage Path Planning for the Inspection of Large and Complex Structures](https://arxiv.org/abs/2007.13065), Jing et al., IROS 2020.
+- [Dynamem: Online Dynamic Spatio-Semantic Memory for Open World Mobile Manipulation](https://doi.org/10.1109/icra55743.2025.11127619), Liu et al., ICRA 2025.
 
-- [DARP: Divide Areas Algorithm for Optimal Multi-Robot Coverage Path Planning](https://doi.org/10.1007/s10846-016-0461-x), Kapoutsis et al., Journal of Intelligent & Robotic Systems 2017.
+- [Dynamic Open-Vocabulary 3D Scene Graphs for Long-Term Language-Guided Mobile Manipulation](https://doi.org/10.1109/lra.2025.3547643), Yan et al., RA-L 2025.
 
-- [Efficient multi-robot coverage of a known environment](https://doi.org/10.1109/iros.2017.8206000), Karapetyan et al., IROS 2017.
+- [Hand-Eye Autonomous Delivery: Learning Humanoid Navigation, Locomotion and Reaching](https://proceedings.mlr.press/v305/chen25e.html), Chen et al., CoRL 2025.
 
-- [Multiobjective coverage path planning: Enabling automated inspection of complex, real-world structures](https://doi.org/10.1016/j.asoc.2017.07.051), Ellefsen et al., Applied Soft Computing 2017.
+- [HOMIE: Humanoid Loco-Manipulation with Isomorphic Exoskeleton Cockpit](https://doi.org/10.15607/rss.2025.xxi.070), Ben et al., RSS 2025.
 
-- [Three-dimensional coverage path planning via viewpoint resampling and tour optimization for aerial robots](https://doi.org/10.1007/s10514-015-9517-1), Bircher et al., Autonomous Robots 2016.
+- [Integration of Robot and Scene Kinematics for Sequential Mobile Manipulation Planning](https://doi.org/10.1109/tro.2025.3605261), Jiao et al., TRO 2025.
 
-- [Energy-Aware Coverage Path Planning of UAVs](https://doi.org/10.1109/icarsc.2015.17), Di Franco et al., ICARSC 2015.
+- [Interactive Navigation With Adaptive Non-Prehensile Mobile Manipulation](https://doi.org/10.1109/lra.2025.3636004), Dai et al., RA-L 2025.
 
-- [Structural inspection path planning via iterative viewpoint resampling with application to aerial robotics](https://doi.org/10.1109/icra.2015.7140101), Bircher et al., ICRA 2015.
+- [LLM-GROP: Visually grounded robot task and motion planning with large language models](https://doi.org/10.1177/02783649251378196), Zhang et al., IJRR 2025.
 
-- [Spiral-STC: an on-line coverage algorithm of grid environments by a mobile robot](https://doi.org/10.1109/robot.2002.1013479), Gabriely et al., ICRA 2002.
+- [MoManipVLA: Transferring Vision-language-action Models for General Mobile Manipulation](https://doi.org/10.1109/cvpr52734.2025.00167), Wu et al., CVPR 2025.
 
-- [Spanning-tree based coverage of continuous areas by a mobile robot](https://doi.org/10.1109/robot.2001.932890), Gabriely et al., ICRA 2001.
+- [MoTo: A Zero-shot Plug-in Interaction-aware Navigation for General Mobile Manipulation](https://arxiv.org/abs/2509.01658), Wu et al., CoRL 2025.
 
-- [Coverage Path Planning: The Boustrophedon Cellular Decomposition](https://www.ri.cmu.edu/pub_files/pub4/choset_howie_1997_3/choset_howie_1997_3.pdf), Choset et al., FSR 1997.
+- [NAMO-LLM: Efficient Navigation Among Movable Obstacles With Large Language Model Guidance](https://doi.org/10.1109/lra.2025.3621972), Zhang and Kantaros, RA-L 2025.
 
-<a id="section-2-7"></a>
+- [Search-Based Path Planning in Interactive Environments Among Movable Obstacles](https://doi.org/10.1109/icra55743.2025.11128242), Ren et al., ICRA 2025.
 
-### 2.7 Moving Target Following
+- [WildLMa: Long Horizon Loco-Manipulation in the Wild](https://doi.org/10.1109/icra55743.2025.11128535), Qiu et al., ICRA 2025.
 
-Continuous following of moving people or objects, including person following, target reacquisition after occlusion, embodied visual tracking, and aerial cinematography.
+- [Active-Perceptive Motion Generation for Mobile Manipulation](https://doi.org/10.1109/icra57147.2024.10610714), Jauhri et al., ICRA 2024.
 
-- [A Shopping Service Robot Framework With Visual-WEM Tracking and Intersection-Aware Following](https://doi.org/10.1109/lra.2026.3668142), Yao et al., RA-L 2026.
+- [Demonstrating OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics](https://doi.org/10.15607/rss.2024.xx.091), Liu et al., RSS 2024.
 
-- [Adap-RPF: Adaptive Trajectory Sampling for Robot Person Following in Dynamic Crowded Environments](https://doi.org/10.1109/icra57385.2026.11696330), Situ et al., ICRA 2026.
+- [GAMMA: Graspability-Aware Mobile MAnipulation Policy Learning based on Online Grasping Pose Fusion](https://doi.org/10.1109/icra57147.2024.10610125), Zhang et al., ICRA 2024.
 
-- [CST-WM: A Causally Structured World Model for Embodied Visual Tracking](https://arxiv.org/abs/2609.06302), Hu et al., arXiv 2026.
+- [Harmonic Mobile Manipulation](https://doi.org/10.1109/iros58592.2024.10802201), Yang et al., IROS 2024.
 
-- [Future-Aware Flow Planning for Safe UAV Target Following](https://arxiv.org/abs/2609.10166), Feng et al., arXiv 2026.
+- [Interactive-FAR: Interactive, Fast and Adaptable Routing for Navigation Among Movable Obstacles in Complex Unknown Environments](https://doi.org/10.1109/iros58592.2024.10802169), He et al., IROS 2024.
 
-- [USS: Unifying Spatial-Semantic Prompting for End to End Embodied Visual Tracking](https://arxiv.org/abs/2606.25880), Xie et al., arXiv 2026.
+- [Interactive Navigation in Environments with Traversable Obstacles Using Large Language and Vision-Language Models](https://doi.org/10.1109/icra57147.2024.10610751), Zhang et al., ICRA 2024.
 
-- [Vision-Based Person-Following Algorithm for Assistive Elderly-Care Quadruped Robots](https://doi.org/10.3390/s26103263), Kurumbaparambil et al., Sensors 2026.
+- [Language-Grounded Dynamic Scene Graphs for Interactive Object Search With Mobile Manipulation](https://doi.org/10.1109/lra.2024.3441495), Honerkamp et al., RA-L 2024.
 
-- [Obstacle-Avoidant Leader Following with a Quadruped Robot](https://doi.org/10.1109/icra55743.2025.11127912), Scheidemann et al., ICRA 2025.
+- [Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation](https://arxiv.org/abs/2401.02117), Fu et al., CoRL 2024.
 
-- [Position Based Camera-2D LiDAR Fusion and Person Following for Mobile Robots](https://doi.org/10.1109/icorr66766.2025.11062955), Maslim et al., ICORR 2025.
+- [Reactive Base Control for On-the-Move Mobile Manipulation in Dynamic Environments](https://doi.org/10.1109/lra.2024.3354615), Burgess-Limerick et al., RA-L 2024.
 
-- [RPF-Search: Field-Based Search for Robot Person Following in Unknown Dynamic Environments](https://doi.org/10.1109/tmech.2025.3588874), Ye et al., T-MECH 2025.
+- [SPOC: Imitating Shortest Paths in Simulation Enables Effective Navigation and Manipulation in the Real World](https://openaccess.thecvf.com/content/CVPR2024/html/Ehsani_SPOC_Imitating_Shortest_Paths_in_Simulation_Enables_Effective_Navigation_and_CVPR_2024_paper.html), Ehsani et al., CVPR 2024.
 
-- [TrackVLA: Embodied Visual Tracking in the Wild](https://proceedings.mlr.press/v305/wang25f.html), Wang et al., CoRL 2025.
+- [TidyBot++: An Open-Source Holonomic Mobile Manipulator for Robot Learning](https://proceedings.mlr.press/v270/wu25a.html), Wu et al., CoRL 2024.
 
-- [A Dual Closed-Loop Control Strategy for Human-Following Robots Respecting Social Space](https://doi.org/10.1109/icra57147.2024.10611263), Peng et al., ICRA 2024.
+- [UMI on Legs: Making Manipulation Policies Mobile with Manipulation-Centric Whole-body Controllers](https://proceedings.mlr.press/v270/ha25a.html), Ha et al., CoRL 2024.
 
-- [Follow Anything: Open-Set Detection, Tracking, and Following in Real-Time](https://doi.org/10.1109/lra.2024.3366013), Maalouf et al., RA-L 2024.
-
-- [Person Re-Identification for Robot Person Following With Online Continual Learning](https://doi.org/10.1109/lra.2024.3438042), Ye et al., RA-L 2024.
-
-- [Auto Filmer: Autonomous Aerial Videography Under Human Interaction](https://doi.org/10.1109/lra.2022.3231828), Zhang et al., RA-L 2023.
-
-- [FollowMe: a Robust Person Following Framework Based on Visual Re-Identification and Gestures](https://doi.org/10.1109/arso56563.2023.10187536), Rollo et al., ARSO 2023.
-
-- [MPC-Based Human-Accompanying Control Strategy for Improving the Motion Coordination Between the Target Person and the Robot](https://doi.org/10.1109/iros55552.2023.10342246), Peng et al., IROS 2023.
-
-- [Following Closely: A Robust Monocular Person Following System for Mobile Robot](https://arxiv.org/abs/2204.10540), Ye et al., arXiv 2022.
-
-- [Fast-Tracker: A Robust Aerial System for Tracking Agile Target in Cluttered Environments](https://doi.org/10.1109/icra48506.2021.9561948), Han et al., ICRA 2021.
-
-- [Visibility-aware Trajectory Optimization with Application to Aerial Tracking](https://doi.org/10.1109/iros51168.2021.9636753), Wang et al., IROS 2021.
-
-- [Autonomous Person-Specific Following Robot](https://arxiv.org/abs/2010.08017), Chan et al., ACRA 2020.
-
-- [Real-Time Motion Planning for Aerial Videography With Dynamic Obstacle Avoidance and Viewpoint Optimization](https://doi.org/10.1109/lra.2017.2665693), Nageli et al., RA-L 2017.
-
-- [Person following with a mobile robot using binocular feature-based tracking](https://doi.org/10.1109/iros.2007.4399459), Chen et al., IROS 2007.
+- [Visual Whole-Body Control for Legged Loco-Manipulation](https://arxiv.org/abs/2403.16967), Liu et al., CoRL 2024.
 
 <a id="section-3"></a>
 
@@ -1472,9 +1409,9 @@ Navigation for wheeled-legged, aerial-ground, aerial-underwater, snake-like, and
 
 <a id="section-5-1"></a>
 
-### 5.1 Odometry, Localization, and Mapping Datasets
+### 5.1 Odometry and SLAM Datasets
 
-Real and synthetic visual, inertial, LiDAR, radar, and event-camera datasets for odometry and SLAM across platforms, motion regimes, and challenging environments.
+Real and synthetic visual, inertial, LiDAR, radar, and event-camera datasets for odometry, localization, and SLAM across platforms, motion regimes, and challenging environments.
 
 - [FusionPortableV2: A unified multi-sensor dataset for generalized SLAM across diverse platforms and scalable environments](https://doi.org/10.1177/02783649241303525), Wei et al., IJRR 2025.
 
@@ -1502,25 +1439,37 @@ Real and synthetic visual, inertial, LiDAR, radar, and event-camera datasets for
 
 <a id="section-5-2"></a>
 
-### 5.2 Navigation Task Datasets and Benchmarks
+### 5.2 Embodied Navigation Datasets and Simulators
 
-Simulation platforms and scene resources, together with visual-goal, semantic-goal, language-guided, audio-visual, lifelong, and aerial navigation benchmarks.
+Simulation platforms, 3D scene assets, and real-world or cross-platform datasets for visual, semantic, language-guided, social, aerial, underwater, and off-road robot navigation.
 
-- [Benchmarking Interaction-Oriented Aerial Mobility across Heterogeneous Environments](https://arxiv.org/abs/2610.18381), Duan et al., arXiv 2026.
+- [ACME: A Multi-Cultural, Multi-Embodiment Social-Navigation Dataset](https://arxiv.org/abs/2607.21964), Marpally et al., arXiv 2026.
+
+- [AQUAACT: A Joystick-Level Underwater Teleoperation Dataset and Closed-Loop Benchmark](https://arxiv.org/abs/2610.25534), Wu et al., arXiv 2026.
 
 - [DiffAero: A GPU-Accelerated Differentiable Simulation Framework for Efficient Quadrotor Policy Learning](https://arxiv.org/abs/2509.10247), Zhang et al., arXiv 2025.
 
 - [USIM and U0: A Vision-Language-Action Dataset and Model for General Underwater Robots](https://arxiv.org/abs/2510.07869), Gu et al., arXiv 2025.
 
-- [GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation](https://doi.org/10.1109/cvpr52733.2024.01549), Khanna et al., CVPR 2024.
+- [WildScenes: A benchmark for 2D and 3D semantic segmentation in large-scale natural environments](https://doi.org/10.1177/02783649241278369), Vidanapathirana et al., IJRR 2025.
 
-- [HM3D-OVON: A Dataset and Benchmark for Open-Vocabulary Object Goal Navigation](https://doi.org/10.1109/iros58592.2024.10802709), Yokoyama et al., IROS 2024.
+- [TartanDrive 2.0: More Modalities and Better Infrastructure to Further Self-Supervised Learning Research in Off-Road Driving Tasks](https://doi.org/10.1109/icra57147.2024.10611265), Sivaprakasam et al., ICRA 2024.
 
 - [AerialVLN: Vision-and-Language Navigation for UAVs](https://doi.org/10.1109/iccv51070.2023.01411), Liu et al., ICCV 2023.
 
+- [GNM: A General Navigation Model to Drive Any Robot](https://doi.org/10.1109/icra48891.2023.10161227), Shah et al., ICRA 2023.
+
+- [JRDB: A Dataset and Benchmark of Egocentric Robot Visual Perception of Humans in Built Environments](https://doi.org/10.1109/tpami.2021.3070543), Martín-Martín et al., TPAMI 2023.
+
+- [Toward Human-Like Social Robot Navigation: A Large-Scale, Multi-Modal, Social Human Navigation Dataset](https://doi.org/10.1109/iros55552.2023.10342447), Nguyen et al., IROS 2023.
+
 - [ProcTHOR: Large-Scale Embodied AI Using Procedural Generation](https://doi.org/10.52202/068431-0433), Deitke et al., NeurIPS 2022.
 
+- [Socially CompliAnt Navigation Dataset (SCAND): A Large-Scale Dataset of Demonstrations for Social Navigation](https://doi.org/10.1109/lra.2022.3184025), Karnan et al., RA-L 2022.
+
 - [Habitat-Matterport 3D Dataset (HM3D): 1000 Large-scale 3D Environments for Embodied AI](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/34173cb38f07f89ddbebc2ac9128303f-Abstract-round2.html), Ramakrishnan et al., NeurIPS Datasets and Benchmarks 2021.
+
+- [RELLIS-3D Dataset: Data, Benchmarks and Analysis](https://doi.org/10.1109/icra48506.2021.9561251), Jiang et al., ICRA 2021.
 
 - [Beyond the Nav-Graph: Vision-and-Language Navigation in Continuous Environments](https://doi.org/10.1007/978-3-030-58604-1_7), Krantz et al., ECCV 2020.
 
@@ -1532,43 +1481,25 @@ Simulation platforms and scene resources, together with visual-goal, semantic-go
 
 - [SoundSpaces: Audio-Visual Navigation in 3D Environments](https://doi.org/10.1007/978-3-030-58539-6_2), Chen et al., ECCV 2020.
 
+- [A RUGD Dataset for Autonomous Navigation and Visual Perception in Unstructured Outdoor Environments](https://doi.org/10.1109/iros40897.2019.8968283), Wigness et al., IROS 2019.
+
 - [Habitat: A Platform for Embodied AI Research](https://doi.org/10.1109/iccv.2019.00943), Savva et al., ICCV 2019.
 
 - [Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments](https://doi.org/10.1109/cvpr.2018.00387), Anderson et al., CVPR 2018.
 
 <a id="section-5-3"></a>
 
-### 5.3 Real-Robot and Cross-Platform Data
+### 5.3 Evaluation Benchmarks and Metrics
 
-Real-world robot and human navigation data, datasets spanning robot platforms, social navigation demonstrations, and off-road perception and driving data.
+Standardized evaluation benchmarks, experimental protocols, and quantitative metrics for trajectory estimation, goal-driven and lifelong navigation, instruction fidelity, social compliance, and robustness.
 
-- [ACME: A Multi-Cultural, Multi-Embodiment Social-Navigation Dataset](https://arxiv.org/abs/2607.21964), Marpally et al., arXiv 2026.
-
-- [AQUAACT: A Joystick-Level Underwater Teleoperation Dataset and Closed-Loop Benchmark](https://arxiv.org/abs/2610.25534), Wu et al., arXiv 2026.
+- [Benchmarking Interaction-Oriented Aerial Mobility across Heterogeneous Environments](https://arxiv.org/abs/2610.18381), Duan et al., arXiv 2026.
 
 - [NaviTrace: Evaluating Embodied Navigation of Vision-Language Models](https://doi.org/10.1109/icra57385.2026.11697251), Windecker et al., ICRA 2026.
 
-- [WildScenes: A benchmark for 2D and 3D semantic segmentation in large-scale natural environments](https://doi.org/10.1177/02783649241278369), Vidanapathirana et al., IJRR 2025.
+- [GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation](https://doi.org/10.1109/cvpr52733.2024.01549), Khanna et al., CVPR 2024.
 
-- [TartanDrive 2.0: More Modalities and Better Infrastructure to Further Self-Supervised Learning Research in Off-Road Driving Tasks](https://doi.org/10.1109/icra57147.2024.10611265), Sivaprakasam et al., ICRA 2024.
-
-- [GNM: A General Navigation Model to Drive Any Robot](https://doi.org/10.1109/icra48891.2023.10161227), Shah et al., ICRA 2023.
-
-- [JRDB: A Dataset and Benchmark of Egocentric Robot Visual Perception of Humans in Built Environments](https://doi.org/10.1109/tpami.2021.3070543), Martín-Martín et al., TPAMI 2023.
-
-- [Toward Human-Like Social Robot Navigation: A Large-Scale, Multi-Modal, Social Human Navigation Dataset](https://doi.org/10.1109/iros55552.2023.10342447), Nguyen et al., IROS 2023.
-
-- [Socially CompliAnt Navigation Dataset (SCAND): A Large-Scale Dataset of Demonstrations for Social Navigation](https://doi.org/10.1109/lra.2022.3184025), Karnan et al., RA-L 2022.
-
-- [RELLIS-3D Dataset: Data, Benchmarks and Analysis](https://doi.org/10.1109/icra48506.2021.9561251), Jiang et al., ICRA 2021.
-
-- [A RUGD Dataset for Autonomous Navigation and Visual Perception in Unstructured Outdoor Environments](https://doi.org/10.1109/iros40897.2019.8968283), Wigness et al., IROS 2019.
-
-<a id="section-5-4"></a>
-
-### 5.4 Evaluation Metrics and Experimental Protocols
-
-Navigation success and path efficiency, instruction fidelity, trajectory error, and evaluation protocols for social navigation and robustness.
+- [HM3D-OVON: A Dataset and Benchmark for Open-Vocabulary Object Goal Navigation](https://doi.org/10.1109/iros58592.2024.10802709), Yokoyama et al., IROS 2024.
 
 - [SocNavBench: A Grounded Simulation Testing Framework for Evaluating Social Navigation](https://doi.org/10.1145/3476413), Biswas et al., ACM THRI 2022.
 
@@ -1586,24 +1517,20 @@ Navigation success and path efficiency, instruction fidelity, trajectory error, 
 
 - [On measuring the accuracy of SLAM algorithms](https://doi.org/10.1007/s10514-009-9155-6), Kümmerle et al., Autonomous Robots 2009.
 
-<a id="section-5-5"></a>
+---
 
-### 5.5 Competitions and Leaderboards
+## Contributing
 
-Official competition and leaderboard resources for embodied navigation, aerial language-guided navigation, constrained-space navigation, SLAM, autonomous driving, and racing.
+Contributions are warmly welcome! `README.md` serves as the single source of truth, and the [Interactive Paper Explorer](https://fzptip.github.io/Awesome-Robot-Navigation/) is rebuilt automatically whenever changes are merged into `main`.
 
-- [Habitat Navigation Challenge 2023](https://aihabitat.org/challenge/2023/), Habitat Team. Archived official challenge page, 2023 edition.
+1. **Suggest a paper**: Open an [Issue](https://github.com/fzptip/Awesome-Robot-Navigation/issues) with the paper link and target section(s), and our team will review and add it.
+2. **Submit a Pull Request**:
+   - Check the list or the explorer first to avoid duplicate entries.
+   - Format each entry on a single line using the official DOI/proceedings URL (or arXiv for preprints) and standard venue abbreviations:
+     ```markdown
+     - [Title of the Paper](https://doi.org/...), Surname et al., Venue Year.
+     ```
+   - Cross-list the paper identically under every relevant dimension (e.g., Task, Method, Platform, or Benchmark), keeping each subsection sorted by **newest year first**, then **alphabetically (A–Z)** within the same year.
+   - Run `python3 scripts/build_site.py --check` locally to verify formatting before submitting.
 
-- [Vision and Language Navigation Leaderboard](https://eval.ai/web/challenges/challenge-page/97/overview), VLN Team. Official leaderboard.
-
-- [RxR Competition](https://ai.google.com/research/rxr/competition?active_tab=leaderboard), Google Research. Official leaderboard.
-
-- [Aerial Vision-and-Language Navigation Challenge](https://eval.ai/web/challenges/challenge-page/2049/leaderboard), UCSC ERIC Lab. Archived official leaderboard.
-
-- [The BARN Challenge 2026](https://people.cs.gmu.edu/~xiao/Research/BARN_Challenge/BARN_Challenge26.html), BARN Challenge Organizers. Official ICRA 2026 challenge and results.
-
-- [Hilti × Trimble SLAM Challenge 2026](https://hilti-trimble-challenge.com/), Hilti, Trimble, and the University of Oxford. Official 2026 challenge and evaluation portal.
-
-- [CARLA Autonomous Driving Leaderboard](https://leaderboard.carla.org/), CARLA Team. Official leaderboard and evaluation protocol.
-
-- [31st RoboRacer Autonomous Racing Competition](https://iros2026-race.roboracer.ai/), RoboRacer Organizers. Official IROS 2026 competition page.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
